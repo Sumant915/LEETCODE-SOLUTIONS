@@ -1,31 +1,27 @@
 class Solution {
 public:
     int largestRectangleArea(vector<int>& heights) {
-        int ans=0;
-        stack<int>st;
         int n=heights.size();
-        for(int i=0;i<n;i++){
+        vector<int>pse(n,-1);
+        vector<int>nse(n,n);
+        stack<int>st;
+        for(int i=n-1;i>=0;i--){
             while(!st.empty() && heights[st.top()]>heights[i]){
-                int element=heights[st.top()];
+                pse[st.top()]=i;
                 st.pop();
-                if(!st.empty()){
-                    ans=max(ans,element*(i-st.top()-1));
-                }
-                else{
-                    ans=max(ans,element*i);
-                }
             }
             st.push(i);
         }
-        while(!st.empty()){
-                int element=heights[st.top()];
+        for(int i=0;i<n;i++){
+            while(!st.empty() && heights[st.top()]>heights[i]){
+                nse[st.top()]=i;
                 st.pop();
-                if(!st.empty()){
-                    ans=max(ans,element*(n-st.top()-1));
-                }
-                else{
-                    ans=max(ans,element*n);
-                }
+            }
+            st.push(i);
+        }
+        int ans=0;
+        for(int i=0;i<n;i++){
+            ans=max(ans,heights[i]*(nse[i]-pse[i]-1));
         }
         return ans;
     }
